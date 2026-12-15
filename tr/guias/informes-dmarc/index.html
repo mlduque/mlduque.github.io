@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DMARC raporları nasıl okunur (ve p=reject&#39;e nasıl ulaşılır) · Email Seguro</title>
+<meta name="description" content="DMARC toplu raporları (RUA) nedir, hangi verileri içerir, sizin adınıza kimin gönderdiğini nasıl tespit edersiniz ve e-posta kaybetmeden p=none&#39;dan p=reject&#39;e nasıl geçersiniz.">
+<link rel="canonical" href="https://mlduque.github.io/tr/guias/informes-dmarc/">
+<link rel="alternate" hreflang="es" href="https://mlduque.github.io/guias/informes-dmarc/">
+<link rel="alternate" hreflang="en" href="https://mlduque.github.io/en/guias/informes-dmarc/">
+<link rel="alternate" hreflang="it" href="https://mlduque.github.io/it/guias/informes-dmarc/">
+<link rel="alternate" hreflang="fr" href="https://mlduque.github.io/fr/guias/informes-dmarc/">
+<link rel="alternate" hreflang="pt" href="https://mlduque.github.io/pt/guias/informes-dmarc/">
+<link rel="alternate" hreflang="ar" href="https://mlduque.github.io/ar/guias/informes-dmarc/">
+<link rel="alternate" hreflang="tr" href="https://mlduque.github.io/tr/guias/informes-dmarc/">
+<link rel="alternate" hreflang="x-default" href="https://mlduque.github.io/guias/informes-dmarc/">
+<meta name="author" content="María Luisa Duque">
+<meta name="theme-color" content="#1D4ED8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Email Seguro">
+<meta property="og:url" content="https://mlduque.github.io/tr/guias/informes-dmarc/">
+<meta property="og:title" content="DMARC raporları nasıl okunur (ve p=reject&#39;e nasıl ulaşılır) · Email Seguro">
+<meta property="og:description" content="DMARC toplu raporları (RUA) nedir, hangi verileri içerir, sizin adınıza kimin gönderdiğini nasıl tespit edersiniz ve e-posta kaybetmeden p=none&#39;dan p=reject&#39;e nasıl geçersiniz.">
+<meta property="og:image" content="https://mlduque.github.io/og-image.png">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="stylesheet" href="/assets/guias.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"DMARC raporları nasıl okunur (ve p=reject'e nasıl ulaşılır)","description":"DMARC toplu raporları (RUA) nedir, hangi verileri içerir, sizin adınıza kimin gönderdiğini nasıl tespit edersiniz ve e-posta kaybetmeden p=none'dan p=reject'e nasıl geçersiniz.","inLanguage":"tr","datePublished":"2026-11-20","dateModified":"2026-11-20","author":{"@type":"Person","@id":"https://mlduque.github.io/#maria-luisa-duque","name":"María Luisa Duque","jobTitle":"Email Deliverability Manager","url":"https://mlduque.github.io/#sobre-mi","sameAs":["https://www.linkedin.com/in/marialuisaduque/","https://github.com/mlduque"]},"publisher":{"@id":"https://mlduque.github.io/#maria-luisa-duque"},"mainEntityOfPage":"https://mlduque.github.io/tr/guias/informes-dmarc/","image":"https://mlduque.github.io/og-image.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://mlduque.github.io/?lang=tr"},{"@type":"ListItem","position":2,"name":"Rehberler","item":"https://mlduque.github.io/tr/guias/"},{"@type":"ListItem","position":3,"name":"DMARC raporları nasıl okunur (ve p=reject'e nasıl ulaşılır)","item":"https://mlduque.github.io/tr/guias/informes-dmarc/"}]}]}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d25e423ccf7548898d2adc9bc46a8937"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="sh"><div class="wide sh-in">
+  <a class="brand" href="/?lang=tr"><span class="brand-ico"><svg width="20" height="22" viewBox="0 0 26 28" aria-hidden="true"><path d="M13 2l10 4v7c0 6.5-4.3 11.3-10 13-5.7-1.7-10-6.5-10-13V6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M8.5 14l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Email Seguro</a>
+  <nav aria-label="Araçlar">
+    <a href="/tr/guias/" aria-current="page">Rehberler</a>
+    <a href="/tr/glosario/">Sözlük</a>
+    <a href="/tr/recursos/">Kaynaklar</a>
+    <a href="/?lang=tr#sobre-mi">Hakkımda</a>
+    <a class="btn btn-primary" href="/?lang=tr">Araçlar</a>
+  </nav>
+</div></header>
+<main id="main">
+<article class="wrap guide">
+  <p class="crumbs"><a href="/?lang=tr">Ana sayfa</a> › <a href="/tr/guias/">Rehberler</a></p>
+  <span class="kicker"><i></i><span>Teslim edilebilirlik kılavuzları · 2 dk okuma</span></span>
+  <h1>DMARC raporları nasıl okunur (ve p=reject&#39;e nasıl ulaşılır)</h1>
+  <p class="lead">DMARC toplu raporları (RUA) nedir, hangi verileri içerir, sizin adınıza kimin gönderdiğini nasıl tespit edersiniz ve e-posta kaybetmeden p=none&#39;dan p=reject&#39;e nasıl geçersiniz.</p>
+  <p class="gd-by">Yazan <a href="/?lang=tr#sobre-mi">María Luisa Duque</a> · Email Deliverability Manager · <time datetime="2026-11-20">Güncellendi 2026-11-20</time></p>
+  <nav class="toc" aria-label="Bu kılavuzda"><strong>Bu kılavuzda</strong><ol><li><a href="#dmarc-raporlar-nedir">DMARC raporları nedir</a></li><li><a href="#bir-rapor-neleri-icerir">Bir rapor neleri içerir</a></li><li><a href="#nas-l-yorumlan-r">Nasıl yorumlanır</a></li><li><a href="#p-none-dan-p-reject-e-ad-m-ad-m">p=none&#39;dan p=reject&#39;e adım adım</a></li><li><a href="#yayg-n-hatalar">Yaygın hatalar</a></li><li><a href="#kontrol-listesi">Kontrol listesi</a></li></ol></nav>
+  <section id="dmarc-raporlar-nedir"><h2>DMARC raporları nedir</h2><p>DMARC kaydınız <code>rua=mailto:…</code> içerdiğinde büyük sağlayıcılar (Gmail, Yahoo, Microsoft ve diğerleri) size alan adınızı kullanarak aldıkları her e-postayı içeren günlük bir rapor gönderir: hangi IP'den, kaç tane ve SPF, DKIM ve DMARC'tan geçip geçmedikleri.</p><p><strong>Sizin adınıza kimin gönderdiğini</strong> bilmenin tek yoludur: meşru platformlarınız, unuttuklarınız ve sizi taklit etmeye çalışanlar.</p></section>
+  <section id="bir-rapor-neleri-icerir"><h2>Bir rapor neleri içerir</h2><p>Bir e-postaya ekli sıkıştırılmış bir XML dosyası (.zip veya .gz) olarak gelir. İçinde posta gönderen her IP için şunlar vardır:</p><ul><li><strong>Kaynak IP</strong> ve kaç e-posta gönderdiği.</li><li><strong>SPF</strong> ve <strong>DKIM</strong> sonuçları ve hangi alan adıyla.</li><li>Gönderenin alan adıyla <strong>hizalamadan</strong> geçip geçmedikleri.</li><li>Sağlayıcının politikanıza göre onlarla ne yaptığı (teslim etti, spam'e gönderdi veya reddetti).</li></ul><p>XML'i elle okumak sıkıcıdır. <a href="/?lang=tr#dmarc">DMARC rapor analizcisine</a> yükleyin; hangi kaynakların meşru olduğunu, hangilerinin başarısız olduğunu ve hangilerinin sahtecilik gibi göründüğünü söylesin.</p></section>
+  <section id="nas-l-yorumlan-r"><h2>Nasıl yorumlanır</h2><ul><li><strong>Geçen meşru kaynaklar</strong>: her şey yolunda.</li><li><strong>Başarısız olan meşru kaynaklar</strong>: örneğin CRM'iniz veya faturalama aracınız alan adınızla gönderiyor ama DKIM kurulu değil. Politikayı sıkılaştırmadan önce düzeltilmesi gerekenler bunlardır.</li><li><strong>Başarısız olan bilinmeyen kaynaklar</strong>: olası sahtecilik. <code>quarantine</code> veya <code>reject</code>'te DMARC tam olarak onları durdurur.</li><li><strong>İletme</strong>: posta listeleri veya kullanıcılar tarafından iletilen e-postalar sıklıkla SPF'ten geçemez. DKIM geçerse sorun yoktur.</li></ul></section>
+  <section id="p-none-dan-p-reject-e-ad-m-ad-m"><h2>p=none&#39;dan p=reject&#39;e adım adım</h2><ol><li><code>rua</code> ile <strong>p=none</strong>: yalnızca gözlemlersiniz. 2-4 hafta tutun ve her meşru kaynağı not edin.</li><li>Postanızın neredeyse tamamı geçene kadar her meşru kaynakta hizalı SPF ve DKIM kurun.</li><li><code>pct=25</code>, ardından 50 ve 100 ile <strong>p=quarantine</strong>: başarısız posta spam'e gider. Her adımda raporları izleyin.</li><li><strong>p=reject</strong>: başarısız posta reddedilir. Alan adınız sahteciliğe karşı korunur.</li></ol><p>Her adımın kaydını <a href="/?lang=tr#generador">SPF, DMARC ve BIMI oluşturucu</a> ile hazırlayın.</p></section>
+  <section id="yayg-n-hatalar"><h2>Yaygın hatalar</h2><ul><li>Raporları kontrol etmeden <code>reject</code>'e geçmek: faturaları, bildirimleri veya CRM e-postalarını teslim edemez hale gelirsiniz.</li><li><code>rua</code> yok: DMARC'ınız var ama neler olduğunu bilmiyorsunuz.</li><li>Alt alan adlarını unutmak: onlardan gönderiyorsanız <code>sp=</code> kullanın.</li><li>Raporları kişisel gelen kutunuzda almak: her gün çok sayıda gelir. Özel bir adres kullanın.</li></ul></section>
+  <section id="kontrol-listesi"><h2>Kontrol listesi</h2><ul><li>☐ DMARC'ımda özel bir adresle <code>rua=mailto:</code> var.</li><li>☐ Raporları her hafta inceliyorum.</li><li>☐ Tüm meşru kaynaklarımı biliyorum.</li><li>☐ Hepsi hizalı SPF veya DKIM'den geçiyor.</li><li>☐ p=reject'e ulaşmak için bir planım var.</li></ul></section>
+  <div class="todo gd-tools"><h3>Uygulamaya koyun</h3><div class="actions"><a class="btn btn-primary" href="/?lang=tr#dmarc">DMARC raporlarını analiz et</a><a class="btn btn-primary" href="/?lang=tr#generador">Kayıtlarımı oluştur</a></div></div>
+  <div class="gd-next"><span class="minor">Daha fazla kılavuz</span><ul><li><a href="/tr/guias/autenticacion/"><strong>Teknik jargon olmadan SPF, DKIM ve DMARC</strong></a></li><li><a href="/tr/guias/requisitos/"><strong>Toplu gönderenler için Gmail, Yahoo ve Microsoft gereksinimleri</strong></a></li><li><a href="/tr/guias/spam/"><strong>E-postalarınız neden spam&#39;e düşüyor: 10 neden ve çözümleri</strong></a></li><li><a href="/tr/glosario/">Sözlüğün tamamını gör →</a></li></ul></div>
+  <div class="ea-box"><span class="kicker"><i></i><span>LinkedIn bültenim</span></span><h3>Email Alchemy</h3><p>Gerçek vakalarla teslim edilebilirlik, Gmail, Microsoft ve Yahoo&#39;daki değişiklikler ve hemen uygulayabileceğiniz ipuçları hakkında yazıyorum. LinkedIn&#39;de ücretsiz abone olun, her yeni makaleden haberdar olun.</p><a class="btn btn-primary" href="https://www.linkedin.com/newsletters/email-alchemy-7422261994277285888/" target="_blank" rel="noopener">LinkedIn&#39;de abone olun</a></div>
+  <div class="gd-cta"><h2>Araçları ücretsiz deneyin</h2><p>Alan adınızı kontrol edin, bir e-postayı denetleyin, bir geri dönmeyi çevirin veya SPF, DMARC ve BIMI kayıtlarınızı oluşturun. Ücretsiz ve kayıt gerektirmez.</p><a class="btn btn-yellow" href="/?lang=tr">Araçlar →</a></div>
+</article>
+</main>
+<footer>
+  <div class="wide foot">
+    <div><span class="brand">Email Seguro</span><p>Ücretsiz ve yol gösterici e-posta teslim edilebilirlik araçları. Hiçbir otomatik analiz yanılmaz değildir.</p>
+      <p class="langs" aria-label="Dil"><a href="/guias/informes-dmarc/" hreflang="es" lang="es">ES</a><a href="/en/guias/informes-dmarc/" hreflang="en" lang="en">EN</a><a href="/it/guias/informes-dmarc/" hreflang="it" lang="it">IT</a><a href="/fr/guias/informes-dmarc/" hreflang="fr" lang="fr">FR</a><a href="/pt/guias/informes-dmarc/" hreflang="pt" lang="pt">PT</a><a href="/ar/guias/informes-dmarc/" hreflang="ar" lang="ar">AR</a><a href="/tr/guias/informes-dmarc/" hreflang="tr" lang="tr" aria-current="true">TR</a></p></div>
+    <div><h4>Rehberler</h4><ul><li><a href="/tr/guias/autenticacion/">Teknik jargon olmadan SPF, DKIM ve DMARC</a></li><li><a href="/tr/guias/requisitos/">Toplu gönderenler için Gmail, Yahoo ve Microsoft gereksinimleri</a></li><li><a href="/tr/guias/spam/">E-postalarınız neden spam&#39;e düşüyor: 10 neden ve çözümleri</a></li><li><a href="/tr/guias/listas-negras/">Kara listeler: listede olup olmadığınızı nasıl anlarsınız ve nasıl çıkarsınız</a></li><li><a href="/tr/guias/rebotes/">Geri dönmeler: kalıcı, geçici ve her biriyle ne yapılır</a></li><li><a href="/tr/guias/bimi/">BIMI: logonuzu gelen kutusunda nasıl gösterirsiniz</a></li><li><a href="/tr/guias/aperturas-falsas/">Sahte açılma ve tıklamalar: Apple, Gmail ve botlar</a></li><li><a href="/tr/guias/return-path-verp/">Return-Path ve VERP: geri dönmeleriniz nereye gidiyor</a></li><li><a href="/tr/guias/dkim2/">DKIM2: DKIM&#39;den sonra ne geliyor</a></li><li><a href="/tr/guias/helo-ptr-nat/">HELO, PTR ve NAT: Spamhaus&#39;un yeni gereksinimleri</a></li><li><a href="/tr/guias/bloqueo-microsoft/">Microsoft&#39;un engelleme listesinden nasıl çıkılır (Outlook ve Hotmail)</a></li><li><a href="/tr/guias/spam-gmail/">E-postalarınız Gmail&#39;de neden spam&#39;e düşüyor (ve nasıl önlenir)</a></li><li><a href="/tr/guias/warmup-ip/">Yeni bir IP veya alan adı nasıl ısıtılır</a></li><li><a href="/tr/guias/salir-spamhaus/">Spamhaus&#39;tan nasıl çıkılır: SBL, CSS, XBL, PBL ve DBL</a></li><li><a href="/tr/guias/trampas-spam/">Spam tuzakları: nedir ve nasıl önlenir</a></li><li><a href="/tr/guias/informes-dmarc/">DMARC raporları nasıl okunur (ve p=reject&#39;e nasıl ulaşılır)</a></li><li><a href="/tr/guias/migrar-plataforma/">İtibar kaybetmeden gönderim platformu nasıl değiştirilir</a></li><li><a href="/tr/guias/checklist-esp/">Gönderim platformunuz göndermenize izin vermeden önce neyi kontrol etmeli</a></li><li><a href="/tr/guias/email-html-sin-spam/">Spam klasöründen kaçınmak için e-posta HTML&#39;si nasıl olmalı</a></li><li><a href="/tr/guias/emails-accesibles/">Erişilebilir e-postalar: kampanyalarınızı herkesin okuyabildiğinden nasıl emin olursunuz</a></li><li><a href="/tr/guias/recuperar-reputacion/">E-postalarınız spam&#39;e düşüyorsa ne yapmalı: alan adınızın itibarını nasıl geri kazanırsınız</a></li><li><a href="/tr/glosario/">Sözlük</a></li><li><a href="/tr/recursos/">Kaynaklar</a></li></ul></div>
+    <div><h4>Araçlar</h4><ul><li><a href="/?lang=tr#auditoria">Bir e-postayı denetle</a></li><li><a href="/?lang=tr#dominio">Alan adımı kontrol et</a></li><li><a href="/?lang=tr#rebotes">Bir geri dönmeyi çevir</a></li><li><a href="/?lang=tr#generador">Kayıtlarımı oluştur</a></li><li><a href="/?lang=tr#campana">Kampanyamı test et</a></li><li><a href="/?lang=tr#bbdd">Veritabanımı temizle</a></li><li><a href="/?lang=tr#dmarc">DMARC raporlarını analiz et</a></li></ul></div>
+    <div><h4>María Luisa Duque</h4><p>Email Deliverability Manager</p><ul style="margin-top:.6rem"><li><a href="/?lang=tr#sobre-mi">Hakkımda</a></li><li><a href="https://www.linkedin.com/in/marialuisaduque/" rel="noopener">LinkedIn</a></li></ul></div>
+  </div>
+  <div class="wide foot-bottom"><span>© 2026 María Luisa Duque</span><span>Güncellendi: 2026-11-20</span></div>
+</footer>
+</body>
+</html>

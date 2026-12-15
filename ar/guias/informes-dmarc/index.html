@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كيف تقرأ تقارير DMARC (وتصل إلى p=reject) · Email Seguro</title>
+<meta name="description" content="ما تقارير DMARC المجمّعة (RUA)، وما البيانات التي تحتويها، وكيف تكتشف من يرسل نيابةً عنك، وكيف تنتقل من p=none إلى p=reject دون خسارة رسائل.">
+<link rel="canonical" href="https://mlduque.github.io/ar/guias/informes-dmarc/">
+<link rel="alternate" hreflang="es" href="https://mlduque.github.io/guias/informes-dmarc/">
+<link rel="alternate" hreflang="en" href="https://mlduque.github.io/en/guias/informes-dmarc/">
+<link rel="alternate" hreflang="it" href="https://mlduque.github.io/it/guias/informes-dmarc/">
+<link rel="alternate" hreflang="fr" href="https://mlduque.github.io/fr/guias/informes-dmarc/">
+<link rel="alternate" hreflang="pt" href="https://mlduque.github.io/pt/guias/informes-dmarc/">
+<link rel="alternate" hreflang="ar" href="https://mlduque.github.io/ar/guias/informes-dmarc/">
+<link rel="alternate" hreflang="tr" href="https://mlduque.github.io/tr/guias/informes-dmarc/">
+<link rel="alternate" hreflang="x-default" href="https://mlduque.github.io/guias/informes-dmarc/">
+<meta name="author" content="María Luisa Duque">
+<meta name="theme-color" content="#1D4ED8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Email Seguro">
+<meta property="og:url" content="https://mlduque.github.io/ar/guias/informes-dmarc/">
+<meta property="og:title" content="كيف تقرأ تقارير DMARC (وتصل إلى p=reject) · Email Seguro">
+<meta property="og:description" content="ما تقارير DMARC المجمّعة (RUA)، وما البيانات التي تحتويها، وكيف تكتشف من يرسل نيابةً عنك، وكيف تنتقل من p=none إلى p=reject دون خسارة رسائل.">
+<meta property="og:image" content="https://mlduque.github.io/og-image.png">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="stylesheet" href="/assets/guias.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"كيف تقرأ تقارير DMARC (وتصل إلى p=reject)","description":"ما تقارير DMARC المجمّعة (RUA)، وما البيانات التي تحتويها، وكيف تكتشف من يرسل نيابةً عنك، وكيف تنتقل من p=none إلى p=reject دون خسارة رسائل.","inLanguage":"ar","datePublished":"2026-11-20","dateModified":"2026-11-20","author":{"@type":"Person","@id":"https://mlduque.github.io/#maria-luisa-duque","name":"María Luisa Duque","jobTitle":"Email Deliverability Manager","url":"https://mlduque.github.io/#sobre-mi","sameAs":["https://www.linkedin.com/in/marialuisaduque/","https://github.com/mlduque"]},"publisher":{"@id":"https://mlduque.github.io/#maria-luisa-duque"},"mainEntityOfPage":"https://mlduque.github.io/ar/guias/informes-dmarc/","image":"https://mlduque.github.io/og-image.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://mlduque.github.io/?lang=ar"},{"@type":"ListItem","position":2,"name":"الأدلة","item":"https://mlduque.github.io/ar/guias/"},{"@type":"ListItem","position":3,"name":"كيف تقرأ تقارير DMARC (وتصل إلى p=reject)","item":"https://mlduque.github.io/ar/guias/informes-dmarc/"}]}]}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d25e423ccf7548898d2adc9bc46a8937"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="sh"><div class="wide sh-in">
+  <a class="brand" href="/?lang=ar"><span class="brand-ico"><svg width="20" height="22" viewBox="0 0 26 28" aria-hidden="true"><path d="M13 2l10 4v7c0 6.5-4.3 11.3-10 13-5.7-1.7-10-6.5-10-13V6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M8.5 14l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Email Seguro</a>
+  <nav aria-label="الأدوات">
+    <a href="/ar/guias/" aria-current="page">الأدلة</a>
+    <a href="/ar/glosario/">المسرد</a>
+    <a href="/ar/recursos/">الموارد</a>
+    <a href="/?lang=ar#sobre-mi">من أنا</a>
+    <a class="btn btn-primary" href="/?lang=ar">الأدوات</a>
+  </nav>
+</div></header>
+<main id="main">
+<article class="wrap guide">
+  <p class="crumbs"><a href="/?lang=ar">الرئيسية</a> › <a href="/ar/guias/">الأدلة</a></p>
+  <span class="kicker"><i></i><span>أدلة قابلية التسليم · 2 دقائق قراءة</span></span>
+  <h1>كيف تقرأ تقارير DMARC (وتصل إلى p=reject)</h1>
+  <p class="lead">ما تقارير DMARC المجمّعة (RUA)، وما البيانات التي تحتويها، وكيف تكتشف من يرسل نيابةً عنك، وكيف تنتقل من p=none إلى p=reject دون خسارة رسائل.</p>
+  <p class="gd-by">بقلم <a href="/?lang=ar#sobre-mi">María Luisa Duque</a> · Email Deliverability Manager · <time datetime="2026-11-20">حُدّث 2026-11-20</time></p>
+  <nav class="toc" aria-label="في هذا الدليل"><strong>في هذا الدليل</strong><ol><li><a href="#dmarc">ما تقارير DMARC</a></li><li><a href="#">ما الذي يحتويه التقرير</a></li><li><a href="#">كيف تفسّره</a></li><li><a href="#p-none-p-reject">من p=none إلى p=reject خطوة بخطوة</a></li><li><a href="#">أخطاء شائعة</a></li><li><a href="#">قائمة التحقق</a></li></ol></nav>
+  <section id="dmarc"><h2>ما تقارير DMARC</h2><p>عندما يتضمن سجل DMARC لديك <code>rua=mailto:…</code>، يرسل إليك كبار المزوّدين (Gmail وYahoo وMicrosoft وغيرهم) تقريرًا يوميًا بكل رسالة استلموها تستخدم نطاقك: من أي عنوان IP، وكم عددها، وإن اجتازت SPF وDKIM وDMARC.</p><p>إنها الطريقة الوحيدة لمعرفة <strong>من يرسل نيابةً عنك</strong>: منصاتك المشروعة، والتي نسيتها، ومن يحاول انتحال هويتك.</p></section>
+  <section id=""><h2>ما الذي يحتويه التقرير</h2><p>يصل كملف XML مضغوط (‎.zip أو ‎.gz) مرفق برسالة. في داخله، لكل عنوان IP أرسل بريدًا:</p><ul><li><strong>عنوان IP المصدر</strong> وعدد الرسائل التي أرسلها.</li><li>نتائج <strong>SPF</strong> و<strong>DKIM</strong>، وبأي نطاق.</li><li>إن اجتازت <strong>المحاذاة</strong> مع نطاق المرسل.</li><li>ما فعله المزوّد بها وفق سياستك (سلّمها، أو أرسلها إلى البريد العشوائي، أو رفضها).</li></ul><p>قراءة XML يدويًا مملّة. ارفعه إلى <a href="/?lang=ar#dmarc">محلّل تقارير DMARC</a> فيخبرك أي المصادر مشروعة، وأيها تفشل، وأيها تبدو انتحالًا.</p></section>
+  <section id=""><h2>كيف تفسّره</h2><ul><li><strong>مصادر مشروعة تجتاز</strong>: كل شيء على ما يرام.</li><li><strong>مصادر مشروعة تفشل</strong>: مثلًا CRM أو أداة الفوترة ترسل بنطاقك لكن دون إعداد DKIM. هذه هي التي يجب إصلاحها قبل تشديد السياسة.</li><li><strong>مصادر مجهولة تفشل</strong>: انتحال محتمل. DMARC على <code>quarantine</code> أو <code>reject</code> هو بالضبط ما يوقفها.</li><li><strong>إعادة التوجيه</strong>: الرسائل التي تعيد توجيهها القوائم البريدية أو المستخدمون كثيرًا ما تفشل في SPF. إن اجتاز DKIM، فلا مشكلة.</li></ul></section>
+  <section id="p-none-p-reject"><h2>من p=none إلى p=reject خطوة بخطوة</h2><ol><li><strong>p=none</strong> مع <code>rua</code>: تراقب فقط. احتفظ به لمدة 2 إلى 4 أسابيع وسجّل كل مصدر مشروع.</li><li>أعدّ SPF وDKIM متوافقين في كل مصدر مشروع، حتى يجتاز معظم بريدك.</li><li><strong>p=quarantine</strong> مع <code>pct=25</code>، ثم 50 و100: يذهب البريد الفاشل إلى البريد العشوائي. راقب التقارير في كل خطوة.</li><li><strong>p=reject</strong>: يُرفض البريد الفاشل. نطاقك محمي من الانتحال.</li></ol><p>أنشئ السجل لكل خطوة بـ <a href="/?lang=ar#generador">مولّد SPF وDMARC وBIMI</a>.</p></section>
+  <section id=""><h2>أخطاء شائعة</h2><ul><li>الانتقال إلى <code>reject</code> دون فحص التقارير: تتوقف عن تسليم الفواتير أو الإشعارات أو رسائل CRM.</li><li>غياب <code>rua</code>: لديك DMARC لكنك لا تعرف ما يحدث.</li><li>نسيان النطاقات الفرعية: استخدم <code>sp=</code> إن كنت ترسل منها.</li><li>استلام التقارير في صندوقك الشخصي: يصل الكثير منها كل يوم. استخدم عنوانًا مخصصًا.</li></ul></section>
+  <section id=""><h2>قائمة التحقق</h2><ul><li>☐ يحتوي DMARC لديّ على <code>rua=mailto:</code> بعنوان مخصص.</li><li>☐ أراجع التقارير كل أسبوع.</li><li>☐ أعرف كل مصادري المشروعة.</li><li>☐ كلها تجتاز SPF أو DKIM متوافقًا.</li><li>☐ لديّ خطة للوصول إلى p=reject.</li></ul></section>
+  <div class="todo gd-tools"><h3>طبّقه عمليًا</h3><div class="actions"><a class="btn btn-primary" href="/?lang=ar#dmarc">حلّل تقارير DMARC</a><a class="btn btn-primary" href="/?lang=ar#generador">أنشئ سجلاتي</a></div></div>
+  <div class="gd-next"><span class="minor">مزيد من الأدلة</span><ul><li><a href="/ar/guias/autenticacion/"><strong>SPF وDKIM وDMARC مشروحة دون مصطلحات معقدة</strong></a></li><li><a href="/ar/guias/requisitos/"><strong>متطلبات Gmail وYahoo وMicrosoft للمرسلين بكميات كبيرة</strong></a></li><li><a href="/ar/guias/spam/"><strong>لماذا تذهب رسائلك إلى البريد العشوائي: 10 أسباب وكيف تصلحها</strong></a></li><li><a href="/ar/glosario/">اعرض المسرد كاملًا →</a></li></ul></div>
+  <div class="ea-box"><span class="kicker"><i></i><span>نشرتي على LinkedIn</span></span><h3>Email Alchemy</h3><p>أكتب عن وصول البريد بحالات حقيقية، وتغييرات Gmail وMicrosoft وYahoo، ونصائح يمكنك تطبيقها فورًا. اشترك مجانًا على LinkedIn وستُبلَّغ بكل مقال جديد.</p><a class="btn btn-primary" href="https://www.linkedin.com/newsletters/email-alchemy-7422261994277285888/" target="_blank" rel="noopener">اشترك على LinkedIn</a></div>
+  <div class="gd-cta"><h2>جرّب الأدوات مجانًا</h2><p>افحص نطاقك، أو دقّق رسالة، أو ترجم ارتدادًا، أو أنشئ سجلات SPF وDMARC وBIMI. مجانًا ودون تسجيل.</p><a class="btn btn-yellow" href="/?lang=ar">الأدوات →</a></div>
+</article>
+</main>
+<footer>
+  <div class="wide foot">
+    <div><span class="brand">Email Seguro</span><p>أدوات مجانية وإرشادية لوصول البريد الإلكتروني. لا يوجد تحليل آلي معصوم من الخطأ.</p>
+      <p class="langs" aria-label="اللغة"><a href="/guias/informes-dmarc/" hreflang="es" lang="es">ES</a><a href="/en/guias/informes-dmarc/" hreflang="en" lang="en">EN</a><a href="/it/guias/informes-dmarc/" hreflang="it" lang="it">IT</a><a href="/fr/guias/informes-dmarc/" hreflang="fr" lang="fr">FR</a><a href="/pt/guias/informes-dmarc/" hreflang="pt" lang="pt">PT</a><a href="/ar/guias/informes-dmarc/" hreflang="ar" lang="ar" aria-current="true">AR</a><a href="/tr/guias/informes-dmarc/" hreflang="tr" lang="tr">TR</a></p></div>
+    <div><h4>الأدلة</h4><ul><li><a href="/ar/guias/autenticacion/">SPF وDKIM وDMARC مشروحة دون مصطلحات معقدة</a></li><li><a href="/ar/guias/requisitos/">متطلبات Gmail وYahoo وMicrosoft للمرسلين بكميات كبيرة</a></li><li><a href="/ar/guias/spam/">لماذا تذهب رسائلك إلى البريد العشوائي: 10 أسباب وكيف تصلحها</a></li><li><a href="/ar/guias/listas-negras/">القوائم السوداء: كيف تعرف إن كنت مدرجًا وكيف تخرج</a></li><li><a href="/ar/guias/rebotes/">الارتدادات: الدائمة والمؤقتة وماذا تفعل بكل منها</a></li><li><a href="/ar/guias/bimi/">BIMI: كيف تُظهر شعارك في صندوق الوارد</a></li><li><a href="/ar/guias/aperturas-falsas/">فتحات ونقرات مزيفة: Apple وGmail والبوتات</a></li><li><a href="/ar/guias/return-path-verp/">Return-Path وVERP: إلى أين تذهب ارتداداتك</a></li><li><a href="/ar/guias/dkim2/">DKIM2: ما الذي يأتي بعد DKIM</a></li><li><a href="/ar/guias/helo-ptr-nat/">HELO وPTR وNAT: متطلبات Spamhaus الجديدة</a></li><li><a href="/ar/guias/bloqueo-microsoft/">كيف تخرج من قائمة حظر Microsoft ‏(Outlook وHotmail)</a></li><li><a href="/ar/guias/spam-gmail/">لماذا تذهب رسائلك إلى البريد العشوائي في Gmail (وكيف توقف ذلك)</a></li><li><a href="/ar/guias/warmup-ip/">كيف تُحمي عنوان IP أو نطاقًا جديدًا</a></li><li><a href="/ar/guias/salir-spamhaus/">كيف تخرج من Spamhaus: ‏SBL وCSS وXBL وPBL وDBL</a></li><li><a href="/ar/guias/trampas-spam/">فخاخ البريد العشوائي: ما هي وكيف تتجنبها</a></li><li><a href="/ar/guias/informes-dmarc/">كيف تقرأ تقارير DMARC (وتصل إلى p=reject)</a></li><li><a href="/ar/guias/migrar-plataforma/">كيف تغيّر منصة الإرسال دون خسارة سمعتك</a></li><li><a href="/ar/guias/checklist-esp/">ما الذي يجب أن تفحصه منصة الإرسال قبل السماح لك بالإرسال</a></li><li><a href="/ar/guias/email-html-sin-spam/">كيف يجب أن يكون HTML الرسالة لتجنب مجلد البريد العشوائي</a></li><li><a href="/ar/guias/emails-accesibles/">رسائل سهلة الوصول: كيف تتأكد أن الجميع يستطيع قراءة حملاتك</a></li><li><a href="/ar/guias/recuperar-reputacion/">ماذا تفعل إن كانت رسائلك تذهب إلى البريد العشوائي: كيف تستعيد سمعة نطاقك</a></li><li><a href="/ar/glosario/">المسرد</a></li><li><a href="/ar/recursos/">الموارد</a></li></ul></div>
+    <div><h4>الأدوات</h4><ul><li><a href="/?lang=ar#auditoria">دقّق رسالة</a></li><li><a href="/?lang=ar#dominio">افحص نطاقي</a></li><li><a href="/?lang=ar#rebotes">ترجم ارتدادًا</a></li><li><a href="/?lang=ar#generador">أنشئ سجلاتي</a></li><li><a href="/?lang=ar#campana">اختبار حملتي</a></li><li><a href="/?lang=ar#bbdd">نظّف قاعدة بياناتي</a></li><li><a href="/?lang=ar#dmarc">حلّل تقارير DMARC</a></li></ul></div>
+    <div><h4>María Luisa Duque</h4><p>Email Deliverability Manager</p><ul style="margin-top:.6rem"><li><a href="/?lang=ar#sobre-mi">من أنا</a></li><li><a href="https://www.linkedin.com/in/marialuisaduque/" rel="noopener">LinkedIn</a></li></ul></div>
+  </div>
+  <div class="wide foot-bottom"><span>© 2026 María Luisa Duque</span><span>حُدّث: 2026-11-20</span></div>
+</footer>
+</body>
+</html>

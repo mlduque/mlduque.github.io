@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teknik jargon olmadan SPF, DKIM ve DMARC · Email Seguro</title>
+<meta name="description" content="E-postalarınıza güvenilip güvenilemeyeceğine karar veren üç kayıt nedir, birlikte nasıl çalışırlar ve hangi sırayla kurulurlar.">
+<link rel="canonical" href="https://mlduque.github.io/tr/guias/autenticacion/">
+<link rel="alternate" hreflang="es" href="https://mlduque.github.io/guias/autenticacion/">
+<link rel="alternate" hreflang="en" href="https://mlduque.github.io/en/guias/autenticacion/">
+<link rel="alternate" hreflang="it" href="https://mlduque.github.io/it/guias/autenticacion/">
+<link rel="alternate" hreflang="fr" href="https://mlduque.github.io/fr/guias/autenticacion/">
+<link rel="alternate" hreflang="pt" href="https://mlduque.github.io/pt/guias/autenticacion/">
+<link rel="alternate" hreflang="ar" href="https://mlduque.github.io/ar/guias/autenticacion/">
+<link rel="alternate" hreflang="tr" href="https://mlduque.github.io/tr/guias/autenticacion/">
+<link rel="alternate" hreflang="x-default" href="https://mlduque.github.io/guias/autenticacion/">
+<meta name="author" content="María Luisa Duque">
+<meta name="theme-color" content="#1D4ED8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Email Seguro">
+<meta property="og:url" content="https://mlduque.github.io/tr/guias/autenticacion/">
+<meta property="og:title" content="Teknik jargon olmadan SPF, DKIM ve DMARC · Email Seguro">
+<meta property="og:description" content="E-postalarınıza güvenilip güvenilemeyeceğine karar veren üç kayıt nedir, birlikte nasıl çalışırlar ve hangi sırayla kurulurlar.">
+<meta property="og:image" content="https://mlduque.github.io/og-image.png">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="stylesheet" href="/assets/guias.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Teknik jargon olmadan SPF, DKIM ve DMARC","description":"E-postalarınıza güvenilip güvenilemeyeceğine karar veren üç kayıt nedir, birlikte nasıl çalışırlar ve hangi sırayla kurulurlar.","inLanguage":"tr","datePublished":"2026-11-20","dateModified":"2026-11-20","author":{"@type":"Person","@id":"https://mlduque.github.io/#maria-luisa-duque","name":"María Luisa Duque","jobTitle":"Email Deliverability Manager","url":"https://mlduque.github.io/#sobre-mi","sameAs":["https://www.linkedin.com/in/marialuisaduque/","https://github.com/mlduque"]},"publisher":{"@id":"https://mlduque.github.io/#maria-luisa-duque"},"mainEntityOfPage":"https://mlduque.github.io/tr/guias/autenticacion/","image":"https://mlduque.github.io/og-image.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://mlduque.github.io/?lang=tr"},{"@type":"ListItem","position":2,"name":"Rehberler","item":"https://mlduque.github.io/tr/guias/"},{"@type":"ListItem","position":3,"name":"Teknik jargon olmadan SPF, DKIM ve DMARC","item":"https://mlduque.github.io/tr/guias/autenticacion/"}]}]}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d25e423ccf7548898d2adc9bc46a8937"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="sh"><div class="wide sh-in">
+  <a class="brand" href="/?lang=tr"><span class="brand-ico"><svg width="20" height="22" viewBox="0 0 26 28" aria-hidden="true"><path d="M13 2l10 4v7c0 6.5-4.3 11.3-10 13-5.7-1.7-10-6.5-10-13V6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M8.5 14l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Email Seguro</a>
+  <nav aria-label="Araçlar">
+    <a href="/tr/guias/" aria-current="page">Rehberler</a>
+    <a href="/tr/glosario/">Sözlük</a>
+    <a href="/tr/recursos/">Kaynaklar</a>
+    <a href="/?lang=tr#sobre-mi">Hakkımda</a>
+    <a class="btn btn-primary" href="/?lang=tr">Araçlar</a>
+  </nav>
+</div></header>
+<main id="main">
+<article class="wrap guide">
+  <p class="crumbs"><a href="/?lang=tr">Ana sayfa</a> › <a href="/tr/guias/">Rehberler</a></p>
+  <span class="kicker"><i></i><span>Teslim edilebilirlik kılavuzları · 2 dk okuma</span></span>
+  <h1>Teknik jargon olmadan SPF, DKIM ve DMARC</h1>
+  <p class="lead">E-postalarınıza güvenilip güvenilemeyeceğine karar veren üç kayıt nedir, birlikte nasıl çalışırlar ve hangi sırayla kurulurlar.</p>
+  <p class="gd-by">Yazan <a href="/?lang=tr#sobre-mi">María Luisa Duque</a> · Email Deliverability Manager · <time datetime="2026-11-20">Güncellendi 2026-11-20</time></p>
+  <nav class="toc" aria-label="Bu kılavuzda"><strong>Bu kılavuzda</strong><ol><li><a href="#cozdukleri-sorun">Çözdükleri sorun</a></li><li><a href="#spf-davetli-listesi">SPF: davetli listesi</a></li><li><a href="#dkim-e-postan-n-imzas">DKIM: e-postanın imzası</a></li><li><a href="#dmarc-kurallar-koyan">DMARC: kuralları koyan</a></li><li><a href="#hangi-s-rayla-kurulur">Hangi sırayla kurulur</a></li></ol></nav>
+  <section id="cozdukleri-sorun"><h2>Çözdükleri sorun</h2><p>E-posta, her iletiyi kimin gönderdiğini doğrulamanın bir yolu olmadan icat edildi: herkes adresinizi «From» alanına yazabilir. SPF, DKIM ve DMARC, Gmail, Outlook veya Yahoo'nun sizden geldiğini iddia eden bir e-postanın gerçekten sizin tarafınızdan gönderildiğini doğrulayabilmesi için alan adınızın DNS'inde yayımladığınız üç kayıttır.</p><p>2024'ten beri Gmail ve Yahoo toplu gönderenlerden bunları istiyor; Microsoft da 2025'te katıldı. Bunlar olmadan e-postalarınız spam'e düşer veya doğrudan reddedilir.</p></section>
+  <section id="spf-davetli-listesi"><h2>SPF: davetli listesi</h2><p>SPF (Sender Policy Framework), alan adınızla e-posta göndermeye yetkili sunucuların listesidir. Bir e-posta geldiğinde alıcı sunucu, gönderildiği IP'ye bakar ve listenizde olup olmadığını kontrol eder.</p><p>Bir örnek: <code>v=spf1 include:_spf.google.com include:sendgrid.net ~all</code> «Google ve SendGrid gönderebilir; diğer herkes şüphelidir» anlamına gelir.</p><p>İki altın kural: bir alan adının yalnızca <strong>bir</strong> SPF kaydı olabilir ve <strong>10 DNS sorgusundan</strong> fazlasına ihtiyaç duyamaz. Aşarsanız SPF başarısız olur.</p></section>
+  <section id="dkim-e-postan-n-imzas"><h2>DKIM: e-postanın imzası</h2><p>DKIM (DomainKeys Identified Mail) her e-postaya dijital bir imza ekler. Platformunuz özel bir anahtarla imzalar ve siz genel anahtarı DNS'inizde yayımlarsınız. Alıcı imzayı kontrol eder ve iki şey öğrenir: e-postanın alan adınızın yetkilendirdiği biri tarafından gönderildiğini ve yolda kimsenin değiştirmediğini.</p><p>SPF'in aksine DKIM iletmeden sağ çıkar; bu da onu üçünün en güvenilirini yapar. 2048 bitlik anahtarlar kullanın ve her aracın kendi alan adıyla değil <strong>sizin</strong> alan adınızla imzaladığından emin olun.</p></section>
+  <section id="dmarc-kurallar-koyan"><h2>DMARC: kuralları koyan</h2><p>DMARC diğer ikisini bir araya getirir ve kilit parçayı ekler: <strong>hizalama</strong>. Bir e-posta, SPF veya DKIM <em>«From» alanında görünen alan adıyla</em> geçerse DMARC'tan geçer. DMARC ayrıca başarısız olan e-postalarla ne yapılacağını da söyler:</p><ul><li><code>p=none</code>: yalnızca izle ve size rapor gönder.</li><li><code>p=quarantine</code>: spam'e gönder.</li><li><code>p=reject</code>: reddet.</li></ul><p>En faydalı kısım ise: <code>rua</code> etiketiyle alan adınızla gönderen her sunucunun günlük raporlarını alırsınız.</p></section>
+  <section id="hangi-s-rayla-kurulur"><h2>Hangi sırayla kurulur</h2><ol><li>Alan adınızla e-posta gönderen her şeyi listeleyin: şirket e-postası, bülten, mağaza, CRM, faturalama, web sitesi.</li><li>Hepsini içeren tek bir SPF oluşturun.</li><li>Her araçta alan adınızla DKIM'i etkinleştirin.</li><li><code>p=none</code> ve bir <code>rua</code> adresiyle DMARC yayımlayın.</li><li>Raporları 2-4 hafta inceleyin ve başarısız olanı düzeltin.</li><li><code>p=quarantine</code>'e, daha sonra da <code>p=reject</code>'e yükselin.</li></ol><p>Üç kaydı da oluşturucularımızla hazırlayabilir ve sonucu «Alan adım»da kontrol edebilirsiniz.</p></section>
+  <div class="todo gd-tools"><h3>Uygulamaya koyun</h3><div class="actions"><a class="btn btn-primary" href="/?lang=tr#generador">Kayıtlarımı oluştur</a><a class="btn btn-primary" href="/?lang=tr#dominio">Alan adımı kontrol et</a></div></div>
+  <div class="gd-next"><span class="minor">Daha fazla kılavuz</span><ul><li><a href="/tr/guias/requisitos/"><strong>Toplu gönderenler için Gmail, Yahoo ve Microsoft gereksinimleri</strong></a></li><li><a href="/tr/guias/spam/"><strong>E-postalarınız neden spam&#39;e düşüyor: 10 neden ve çözümleri</strong></a></li><li><a href="/tr/guias/listas-negras/"><strong>Kara listeler: listede olup olmadığınızı nasıl anlarsınız ve nasıl çıkarsınız</strong></a></li><li><a href="/tr/glosario/">Sözlüğün tamamını gör →</a></li></ul></div>
+  <div class="ea-box"><span class="kicker"><i></i><span>LinkedIn bültenim</span></span><h3>Email Alchemy</h3><p>Gerçek vakalarla teslim edilebilirlik, Gmail, Microsoft ve Yahoo&#39;daki değişiklikler ve hemen uygulayabileceğiniz ipuçları hakkında yazıyorum. LinkedIn&#39;de ücretsiz abone olun, her yeni makaleden haberdar olun.</p><a class="btn btn-primary" href="https://www.linkedin.com/newsletters/email-alchemy-7422261994277285888/" target="_blank" rel="noopener">LinkedIn&#39;de abone olun</a></div>
+  <div class="gd-cta"><h2>Araçları ücretsiz deneyin</h2><p>Alan adınızı kontrol edin, bir e-postayı denetleyin, bir geri dönmeyi çevirin veya SPF, DMARC ve BIMI kayıtlarınızı oluşturun. Ücretsiz ve kayıt gerektirmez.</p><a class="btn btn-yellow" href="/?lang=tr">Araçlar →</a></div>
+</article>
+</main>
+<footer>
+  <div class="wide foot">
+    <div><span class="brand">Email Seguro</span><p>Ücretsiz ve yol gösterici e-posta teslim edilebilirlik araçları. Hiçbir otomatik analiz yanılmaz değildir.</p>
+      <p class="langs" aria-label="Dil"><a href="/guias/autenticacion/" hreflang="es" lang="es">ES</a><a href="/en/guias/autenticacion/" hreflang="en" lang="en">EN</a><a href="/it/guias/autenticacion/" hreflang="it" lang="it">IT</a><a href="/fr/guias/autenticacion/" hreflang="fr" lang="fr">FR</a><a href="/pt/guias/autenticacion/" hreflang="pt" lang="pt">PT</a><a href="/ar/guias/autenticacion/" hreflang="ar" lang="ar">AR</a><a href="/tr/guias/autenticacion/" hreflang="tr" lang="tr" aria-current="true">TR</a></p></div>
+    <div><h4>Rehberler</h4><ul><li><a href="/tr/guias/autenticacion/">Teknik jargon olmadan SPF, DKIM ve DMARC</a></li><li><a href="/tr/guias/requisitos/">Toplu gönderenler için Gmail, Yahoo ve Microsoft gereksinimleri</a></li><li><a href="/tr/guias/spam/">E-postalarınız neden spam&#39;e düşüyor: 10 neden ve çözümleri</a></li><li><a href="/tr/guias/listas-negras/">Kara listeler: listede olup olmadığınızı nasıl anlarsınız ve nasıl çıkarsınız</a></li><li><a href="/tr/guias/rebotes/">Geri dönmeler: kalıcı, geçici ve her biriyle ne yapılır</a></li><li><a href="/tr/guias/bimi/">BIMI: logonuzu gelen kutusunda nasıl gösterirsiniz</a></li><li><a href="/tr/guias/aperturas-falsas/">Sahte açılma ve tıklamalar: Apple, Gmail ve botlar</a></li><li><a href="/tr/guias/return-path-verp/">Return-Path ve VERP: geri dönmeleriniz nereye gidiyor</a></li><li><a href="/tr/guias/dkim2/">DKIM2: DKIM&#39;den sonra ne geliyor</a></li><li><a href="/tr/guias/helo-ptr-nat/">HELO, PTR ve NAT: Spamhaus&#39;un yeni gereksinimleri</a></li><li><a href="/tr/guias/bloqueo-microsoft/">Microsoft&#39;un engelleme listesinden nasıl çıkılır (Outlook ve Hotmail)</a></li><li><a href="/tr/guias/spam-gmail/">E-postalarınız Gmail&#39;de neden spam&#39;e düşüyor (ve nasıl önlenir)</a></li><li><a href="/tr/guias/warmup-ip/">Yeni bir IP veya alan adı nasıl ısıtılır</a></li><li><a href="/tr/guias/salir-spamhaus/">Spamhaus&#39;tan nasıl çıkılır: SBL, CSS, XBL, PBL ve DBL</a></li><li><a href="/tr/guias/trampas-spam/">Spam tuzakları: nedir ve nasıl önlenir</a></li><li><a href="/tr/guias/informes-dmarc/">DMARC raporları nasıl okunur (ve p=reject&#39;e nasıl ulaşılır)</a></li><li><a href="/tr/guias/migrar-plataforma/">İtibar kaybetmeden gönderim platformu nasıl değiştirilir</a></li><li><a href="/tr/guias/checklist-esp/">Gönderim platformunuz göndermenize izin vermeden önce neyi kontrol etmeli</a></li><li><a href="/tr/guias/email-html-sin-spam/">Spam klasöründen kaçınmak için e-posta HTML&#39;si nasıl olmalı</a></li><li><a href="/tr/guias/emails-accesibles/">Erişilebilir e-postalar: kampanyalarınızı herkesin okuyabildiğinden nasıl emin olursunuz</a></li><li><a href="/tr/guias/recuperar-reputacion/">E-postalarınız spam&#39;e düşüyorsa ne yapmalı: alan adınızın itibarını nasıl geri kazanırsınız</a></li><li><a href="/tr/glosario/">Sözlük</a></li><li><a href="/tr/recursos/">Kaynaklar</a></li></ul></div>
+    <div><h4>Araçlar</h4><ul><li><a href="/?lang=tr#auditoria">Bir e-postayı denetle</a></li><li><a href="/?lang=tr#dominio">Alan adımı kontrol et</a></li><li><a href="/?lang=tr#rebotes">Bir geri dönmeyi çevir</a></li><li><a href="/?lang=tr#generador">Kayıtlarımı oluştur</a></li><li><a href="/?lang=tr#campana">Kampanyamı test et</a></li><li><a href="/?lang=tr#bbdd">Veritabanımı temizle</a></li><li><a href="/?lang=tr#dmarc">DMARC raporlarını analiz et</a></li></ul></div>
+    <div><h4>María Luisa Duque</h4><p>Email Deliverability Manager</p><ul style="margin-top:.6rem"><li><a href="/?lang=tr#sobre-mi">Hakkımda</a></li><li><a href="https://www.linkedin.com/in/marialuisaduque/" rel="noopener">LinkedIn</a></li></ul></div>
+  </div>
+  <div class="wide foot-bottom"><span>© 2026 María Luisa Duque</span><span>Güncellendi: 2026-11-20</span></div>
+</footer>
+</body>
+</html>

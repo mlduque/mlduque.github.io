@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لماذا تذهب رسائلك إلى البريد العشوائي في Gmail (وكيف توقف ذلك) · Email Seguro</title>
+<meta name="description" content="الأسباب الحقيقية لإرسال Gmail رسائلك إلى البريد العشوائي أو رفضها، وما تفحصه في Postmaster Tools، وقائمة تحقق للعودة إلى صندوق الوارد.">
+<link rel="canonical" href="https://mlduque.github.io/ar/guias/spam-gmail/">
+<link rel="alternate" hreflang="es" href="https://mlduque.github.io/guias/spam-gmail/">
+<link rel="alternate" hreflang="en" href="https://mlduque.github.io/en/guias/spam-gmail/">
+<link rel="alternate" hreflang="it" href="https://mlduque.github.io/it/guias/spam-gmail/">
+<link rel="alternate" hreflang="fr" href="https://mlduque.github.io/fr/guias/spam-gmail/">
+<link rel="alternate" hreflang="pt" href="https://mlduque.github.io/pt/guias/spam-gmail/">
+<link rel="alternate" hreflang="ar" href="https://mlduque.github.io/ar/guias/spam-gmail/">
+<link rel="alternate" hreflang="tr" href="https://mlduque.github.io/tr/guias/spam-gmail/">
+<link rel="alternate" hreflang="x-default" href="https://mlduque.github.io/guias/spam-gmail/">
+<meta name="author" content="María Luisa Duque">
+<meta name="theme-color" content="#1D4ED8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Email Seguro">
+<meta property="og:url" content="https://mlduque.github.io/ar/guias/spam-gmail/">
+<meta property="og:title" content="لماذا تذهب رسائلك إلى البريد العشوائي في Gmail (وكيف توقف ذلك) · Email Seguro">
+<meta property="og:description" content="الأسباب الحقيقية لإرسال Gmail رسائلك إلى البريد العشوائي أو رفضها، وما تفحصه في Postmaster Tools، وقائمة تحقق للعودة إلى صندوق الوارد.">
+<meta property="og:image" content="https://mlduque.github.io/og-image.png">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="stylesheet" href="/assets/guias.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"لماذا تذهب رسائلك إلى البريد العشوائي في Gmail (وكيف توقف ذلك)","description":"الأسباب الحقيقية لإرسال Gmail رسائلك إلى البريد العشوائي أو رفضها، وما تفحصه في Postmaster Tools، وقائمة تحقق للعودة إلى صندوق الوارد.","inLanguage":"ar","datePublished":"2026-11-20","dateModified":"2026-11-20","author":{"@type":"Person","@id":"https://mlduque.github.io/#maria-luisa-duque","name":"María Luisa Duque","jobTitle":"Email Deliverability Manager","url":"https://mlduque.github.io/#sobre-mi","sameAs":["https://www.linkedin.com/in/marialuisaduque/","https://github.com/mlduque"]},"publisher":{"@id":"https://mlduque.github.io/#maria-luisa-duque"},"mainEntityOfPage":"https://mlduque.github.io/ar/guias/spam-gmail/","image":"https://mlduque.github.io/og-image.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://mlduque.github.io/?lang=ar"},{"@type":"ListItem","position":2,"name":"الأدلة","item":"https://mlduque.github.io/ar/guias/"},{"@type":"ListItem","position":3,"name":"لماذا تذهب رسائلك إلى البريد العشوائي في Gmail (وكيف توقف ذلك)","item":"https://mlduque.github.io/ar/guias/spam-gmail/"}]}]}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d25e423ccf7548898d2adc9bc46a8937"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="sh"><div class="wide sh-in">
+  <a class="brand" href="/?lang=ar"><span class="brand-ico"><svg width="20" height="22" viewBox="0 0 26 28" aria-hidden="true"><path d="M13 2l10 4v7c0 6.5-4.3 11.3-10 13-5.7-1.7-10-6.5-10-13V6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M8.5 14l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Email Seguro</a>
+  <nav aria-label="الأدوات">
+    <a href="/ar/guias/" aria-current="page">الأدلة</a>
+    <a href="/ar/glosario/">المسرد</a>
+    <a href="/ar/recursos/">الموارد</a>
+    <a href="/?lang=ar#sobre-mi">من أنا</a>
+    <a class="btn btn-primary" href="/?lang=ar">الأدوات</a>
+  </nav>
+</div></header>
+<main id="main">
+<article class="wrap guide">
+  <p class="crumbs"><a href="/?lang=ar">الرئيسية</a> › <a href="/ar/guias/">الأدلة</a></p>
+  <span class="kicker"><i></i><span>أدلة قابلية التسليم · 3 دقائق قراءة</span></span>
+  <h1>لماذا تذهب رسائلك إلى البريد العشوائي في Gmail (وكيف توقف ذلك)</h1>
+  <p class="lead">الأسباب الحقيقية لإرسال Gmail رسائلك إلى البريد العشوائي أو رفضها، وما تفحصه في Postmaster Tools، وقائمة تحقق للعودة إلى صندوق الوارد.</p>
+  <p class="gd-by">بقلم <a href="/?lang=ar#sobre-mi">María Luisa Duque</a> · Email Deliverability Manager · <time datetime="2026-11-20">حُدّث 2026-11-20</time></p>
+  <nav class="toc" aria-label="في هذا الدليل"><strong>في هذا الدليل</strong><ol><li><a href="#gmail">تقرر Gmail حسب السمعة</a></li><li><a href="#">الأسباب الستة الأكثر شيوعًا</a></li><li><a href="#postmaster-tools">افحص البيانات في Postmaster Tools</a></li><li><a href="#gmail">إن رفضت Gmail رسائلك</a></li><li><a href="#">كيف تعود إلى صندوق الوارد</a></li><li><a href="#">خرافات لا تفيد</a></li><li><a href="#">قائمة التحقق</a></li></ol></nav>
+  <section id="gmail"><h2>تقرر Gmail حسب السمعة</h2><p>ليست لدى Gmail قائمة سوداء عامة ولا نموذج لطلب الخروج من البريد العشوائي. تقرر بناءً على ما يفعله مستخدموها برسائلك: هل يفتحونها، أو يردّون عليها، أو ينقلونها إلى الوارد، أو يعلّمونها كبريد عشوائي. هذه هي <strong>سمعتك</strong>، ولكل من نطاقك وعنوان IP سمعة.</p><p>لهذا فإن ما ينجح مع Gmail ليس «طلب الصفح» بل إثبات لبضعة أسابيع أن الناس يريدون رسائلك.</p></section>
+  <section id=""><h2>الأسباب الستة الأكثر شيوعًا</h2><ol><li><strong>مصادقة غير مكتملة</strong>: دون SPF وDKIM وDMARC متوافقة، ترتاب Gmail. وإن كنت ترسل أكثر من 5,000 رسالة يوميًا إلى Gmail، فهي إلزامية أيضًا.</li><li><strong>شكاوى كثيرة جدًا</strong>: تطلب Gmail البقاء تحت 0.1% وعدم الوصول أبدًا إلى 0.3%. فوق ذلك تذهب الرسائل إلى البريد العشوائي أو تُرفض.</li><li><strong>لا يوجد إلغاء اشتراك بنقرة واحدة</strong>: يجب أن تتضمن الرسائل التسويقية ترويستي <code>List-Unsubscribe</code> و<code>List-Unsubscribe-Post</code>.</li><li><strong>جودة قائمة رديئة</strong>: جهات اتصال مشتراة أو قديمة أو غير نشطة. الإرسال الكثير إلى صناديق لا يفتحها أحد يُضعف السمعة.</li><li><strong>تغييرات مفاجئة</strong>: نطاق أو عنوان IP جديد يرسل كثيرًا دفعة واحدة، أو ارتفاع مفاجئ في الحجم دون إحماء.</li><li><strong>محتوى مشبوه</strong>: روابط مختصرة، أو نطاقات روابط سيئة السمعة، أو صور كثيرة ونص قليل، أو أسطر موضوع مضللة.</li></ol></section>
+  <section id="postmaster-tools"><h2>افحص البيانات في Postmaster Tools</h2><p><strong>Google Postmaster Tools</strong> مجانية وهي الطريقة الوحيدة لمعرفة رأي Gmail فيك. تحقق من نطاقك (بسجل TXT) وافحص:</p><ul><li><strong>معدل البريد العشوائي</strong>: نسبة الرسائل التي يعلّمها المستخدمون كبريد عشوائي. إنه الرقم الأهم.</li><li><strong>حالة الامتثال</strong>: إن كان نطاقك يستوفي متطلبات المرسلين بكميات كبيرة (المصادقة وDMARC وإلغاء الاشتراك بنقرة واحدة ومعدل البريد العشوائي).</li><li><strong>المصادقة والتشفير</strong>: أي نسبة من بريدك تجتاز SPF وDKIM وDMARC وتصل عبر TLS.</li></ul><p>لا تعرض Postmaster بيانات إلا إن أرسلت حجمًا يوميًا كافيًا إلى Gmail. إن لم ترَ شيئًا، فهذا لا يعني وجود مشكلة.</p></section>
+  <section id="gmail"><h2>إن رفضت Gmail رسائلك</h2><p>إلى جانب الإرسال إلى البريد العشوائي، ترفض Gmail البريد غير الممتثل. أكثر الارتدادات شيوعًا:</p><ul><li><strong>550 5.7.26</strong>: الرسالة تفشل في المصادقة (DMARC أو SPF أو DKIM).</li><li><strong>421 4.7.28</strong> أو <strong>550 5.7.1</strong> مع ذكر «unusual rate» أو بريد عشوائي: تُبطئ Gmail أو ترفض بسبب السمعة أو حجم غير معتاد.</li><li><strong>421 4.7.0</strong> المتعلق بـ TLS أو DNS العكسي لعنوان IP.</li></ul><p>الصق الارتداد في <a href="/?lang=ar#rebotes">مترجم الارتدادات</a> لترى بالضبط ما يطلبه.</p></section>
+  <section id=""><h2>كيف تعود إلى صندوق الوارد</h2><ol><li>أصلح الجانب التقني: افحص نطاقك في <a href="/?lang=ar#requisitos">متطلبات Gmail وYahoo وMicrosoft</a>.</li><li>لمدة 2 إلى 4 أسابيع، أرسل فقط إلى من فتحوا أو نقروا خلال آخر 60 إلى 90 يومًا.</li><li>خفّض الحجم ثم زِده مجددًا تدريجيًا.</li><li>اجعل رابط إلغاء الاشتراك سهل الرؤية: الأفضل أن يلغي شخص اشتراكه من أن يعلّمك كبريد عشوائي.</li><li>افحص كل حملة في <a href="/?lang=ar#campana">حملتي</a> قبل الإرسال.</li><li>راقب معدل البريد العشوائي في Postmaster Tools كل بضعة أيام.</li></ol><p>تتحسن السمعة في Gmail ببطء: من الطبيعي أن تستغرق النتائج عدة أسابيع.</p></section>
+  <section id=""><h2>خرافات لا تفيد</h2><ul><li><strong>«تغيير النطاق سيحل المشكلة»</strong>: يبدأ النطاق الجديد بلا سمعة وترتاب فيه Gmail بالقدر نفسه. وإن كررت العادات نفسها، سينتهي الجديد إلى المصير نفسه.</li><li><strong>«الكلمات المحظورة ترسلني إلى البريد العشوائي»</strong>: المحتوى أقل أهمية بكثير من السمعة. رسالة مثالية من مرسل سيئ السمعة تذهب إلى البريد العشوائي رغم ذلك.</li><li><strong>«حجم أكبر يعني مبيعات أكثر»</strong>: الإرسال إلى من لا يفتحون يخفض سمعتك ويضر بكل إرسال آخر.</li></ul></section>
+  <section id=""><h2>قائمة التحقق</h2><ul><li>☐ SPF وDKIM وDMARC متوافقة مع نطاق المرسل.</li><li>☐ إلغاء الاشتراك بنقرة واحدة (List-Unsubscribe وList-Unsubscribe-Post).</li><li>☐ معدل البريد العشوائي في Postmaster Tools أقل من 0.1%.</li><li>☐ أرسل فقط إلى جهات اتصال نشطة أعطت الإذن.</li><li>☐ عنوان IP بـ DNS عكسي صحيح والإرسال عبر TLS.</li><li>☐ فحصت محتوى الحملة وروابطها.</li></ul></section>
+  <div class="todo gd-tools"><h3>طبّقه عمليًا</h3><div class="actions"><a class="btn btn-primary" href="/?lang=ar#requisitos">افحص المتطلبات</a><a class="btn btn-primary" href="/?lang=ar#campana">اختبار حملتي</a></div></div>
+  <div class="gd-next"><span class="minor">مزيد من الأدلة</span><ul><li><a href="/ar/guias/autenticacion/"><strong>SPF وDKIM وDMARC مشروحة دون مصطلحات معقدة</strong></a></li><li><a href="/ar/guias/requisitos/"><strong>متطلبات Gmail وYahoo وMicrosoft للمرسلين بكميات كبيرة</strong></a></li><li><a href="/ar/guias/spam/"><strong>لماذا تذهب رسائلك إلى البريد العشوائي: 10 أسباب وكيف تصلحها</strong></a></li><li><a href="/ar/glosario/">اعرض المسرد كاملًا →</a></li></ul></div>
+  <div class="ea-box"><span class="kicker"><i></i><span>نشرتي على LinkedIn</span></span><h3>Email Alchemy</h3><p>أكتب عن وصول البريد بحالات حقيقية، وتغييرات Gmail وMicrosoft وYahoo، ونصائح يمكنك تطبيقها فورًا. اشترك مجانًا على LinkedIn وستُبلَّغ بكل مقال جديد.</p><a class="btn btn-primary" href="https://www.linkedin.com/newsletters/email-alchemy-7422261994277285888/" target="_blank" rel="noopener">اشترك على LinkedIn</a></div>
+  <div class="gd-cta"><h2>جرّب الأدوات مجانًا</h2><p>افحص نطاقك، أو دقّق رسالة، أو ترجم ارتدادًا، أو أنشئ سجلات SPF وDMARC وBIMI. مجانًا ودون تسجيل.</p><a class="btn btn-yellow" href="/?lang=ar">الأدوات →</a></div>
+</article>
+</main>
+<footer>
+  <div class="wide foot">
+    <div><span class="brand">Email Seguro</span><p>أدوات مجانية وإرشادية لوصول البريد الإلكتروني. لا يوجد تحليل آلي معصوم من الخطأ.</p>
+      <p class="langs" aria-label="اللغة"><a href="/guias/spam-gmail/" hreflang="es" lang="es">ES</a><a href="/en/guias/spam-gmail/" hreflang="en" lang="en">EN</a><a href="/it/guias/spam-gmail/" hreflang="it" lang="it">IT</a><a href="/fr/guias/spam-gmail/" hreflang="fr" lang="fr">FR</a><a href="/pt/guias/spam-gmail/" hreflang="pt" lang="pt">PT</a><a href="/ar/guias/spam-gmail/" hreflang="ar" lang="ar" aria-current="true">AR</a><a href="/tr/guias/spam-gmail/" hreflang="tr" lang="tr">TR</a></p></div>
+    <div><h4>الأدلة</h4><ul><li><a href="/ar/guias/autenticacion/">SPF وDKIM وDMARC مشروحة دون مصطلحات معقدة</a></li><li><a href="/ar/guias/requisitos/">متطلبات Gmail وYahoo وMicrosoft للمرسلين بكميات كبيرة</a></li><li><a href="/ar/guias/spam/">لماذا تذهب رسائلك إلى البريد العشوائي: 10 أسباب وكيف تصلحها</a></li><li><a href="/ar/guias/listas-negras/">القوائم السوداء: كيف تعرف إن كنت مدرجًا وكيف تخرج</a></li><li><a href="/ar/guias/rebotes/">الارتدادات: الدائمة والمؤقتة وماذا تفعل بكل منها</a></li><li><a href="/ar/guias/bimi/">BIMI: كيف تُظهر شعارك في صندوق الوارد</a></li><li><a href="/ar/guias/aperturas-falsas/">فتحات ونقرات مزيفة: Apple وGmail والبوتات</a></li><li><a href="/ar/guias/return-path-verp/">Return-Path وVERP: إلى أين تذهب ارتداداتك</a></li><li><a href="/ar/guias/dkim2/">DKIM2: ما الذي يأتي بعد DKIM</a></li><li><a href="/ar/guias/helo-ptr-nat/">HELO وPTR وNAT: متطلبات Spamhaus الجديدة</a></li><li><a href="/ar/guias/bloqueo-microsoft/">كيف تخرج من قائمة حظر Microsoft ‏(Outlook وHotmail)</a></li><li><a href="/ar/guias/spam-gmail/">لماذا تذهب رسائلك إلى البريد العشوائي في Gmail (وكيف توقف ذلك)</a></li><li><a href="/ar/guias/warmup-ip/">كيف تُحمي عنوان IP أو نطاقًا جديدًا</a></li><li><a href="/ar/guias/salir-spamhaus/">كيف تخرج من Spamhaus: ‏SBL وCSS وXBL وPBL وDBL</a></li><li><a href="/ar/guias/trampas-spam/">فخاخ البريد العشوائي: ما هي وكيف تتجنبها</a></li><li><a href="/ar/guias/informes-dmarc/">كيف تقرأ تقارير DMARC (وتصل إلى p=reject)</a></li><li><a href="/ar/guias/migrar-plataforma/">كيف تغيّر منصة الإرسال دون خسارة سمعتك</a></li><li><a href="/ar/guias/checklist-esp/">ما الذي يجب أن تفحصه منصة الإرسال قبل السماح لك بالإرسال</a></li><li><a href="/ar/guias/email-html-sin-spam/">كيف يجب أن يكون HTML الرسالة لتجنب مجلد البريد العشوائي</a></li><li><a href="/ar/guias/emails-accesibles/">رسائل سهلة الوصول: كيف تتأكد أن الجميع يستطيع قراءة حملاتك</a></li><li><a href="/ar/guias/recuperar-reputacion/">ماذا تفعل إن كانت رسائلك تذهب إلى البريد العشوائي: كيف تستعيد سمعة نطاقك</a></li><li><a href="/ar/glosario/">المسرد</a></li><li><a href="/ar/recursos/">الموارد</a></li></ul></div>
+    <div><h4>الأدوات</h4><ul><li><a href="/?lang=ar#auditoria">دقّق رسالة</a></li><li><a href="/?lang=ar#dominio">افحص نطاقي</a></li><li><a href="/?lang=ar#rebotes">ترجم ارتدادًا</a></li><li><a href="/?lang=ar#generador">أنشئ سجلاتي</a></li><li><a href="/?lang=ar#campana">اختبار حملتي</a></li><li><a href="/?lang=ar#bbdd">نظّف قاعدة بياناتي</a></li><li><a href="/?lang=ar#dmarc">حلّل تقارير DMARC</a></li></ul></div>
+    <div><h4>María Luisa Duque</h4><p>Email Deliverability Manager</p><ul style="margin-top:.6rem"><li><a href="/?lang=ar#sobre-mi">من أنا</a></li><li><a href="https://www.linkedin.com/in/marialuisaduque/" rel="noopener">LinkedIn</a></li></ul></div>
+  </div>
+  <div class="wide foot-bottom"><span>© 2026 María Luisa Duque</span><span>حُدّث: 2026-11-20</span></div>
+</footer>
+</body>
+</html>
